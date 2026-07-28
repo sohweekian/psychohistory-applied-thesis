@@ -1,0 +1,953 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Psychohistory Applied — Blue Lotus Intelligence WP-004</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Cinzel:wght@400;600;700&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#04102A;--navy2:#071840;--navy3:#0a2060;
+  --gold:#C9A84C;--gold2:#e8c96a;--gold3:#f5e19a;
+  --cream:#F5F0E8;--red:#c94c4c;--green:#4cb86a;
+  --purple:#6a4cc9;--purple2:#8a6ae9;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--navy);color:var(--cream);font-family:'EB Garamond',serif;font-size:17px;line-height:1.7}
+
+/* ── HERO ── */
+.hero{
+  position:relative;min-height:100vh;display:flex;align-items:center;
+  justify-content:center;overflow:hidden;padding:4rem 2rem;
+}
+.hero-bg{
+  position:absolute;inset:0;
+  background:radial-gradient(ellipse 80% 70% at 50% 50%,#071840 0%,#04102A 100%);
+}
+/* SECULAR CYCLE WAVE ANIMATION */
+.wave-container{
+  position:absolute;bottom:0;left:0;right:0;height:200px;opacity:0.15;pointer-events:none;overflow:hidden;
+}
+.wave-svg{width:100%;height:100%}
+
+/* PARTICLES */
+.particle{position:absolute;border-radius:50%;animation:float-particle linear infinite;opacity:0}
+.particle:nth-child(1){width:2px;height:2px;background:var(--gold);left:15%;animation-duration:7s;animation-delay:0s}
+.particle:nth-child(2){width:3px;height:3px;background:var(--purple2);left:55%;animation-duration:9s;animation-delay:2s}
+.particle:nth-child(3){width:2px;height:2px;background:var(--gold2);left:80%;animation-duration:6s;animation-delay:1s}
+.particle:nth-child(4){width:4px;height:4px;background:var(--green);left:35%;animation-duration:8s;animation-delay:3s}
+@keyframes float-particle{0%{transform:translateY(100vh);opacity:0}15%{opacity:0.7}85%{opacity:0.2}100%{transform:translateY(-5vh);opacity:0}}
+
+.hero-content{position:relative;z-index:2;text-align:center;max-width:820px}
+.hero-wp{font-family:'Cinzel',serif;font-size:0.7rem;letter-spacing:0.25em;color:var(--gold);opacity:0.7;margin-bottom:0.5rem}
+.hero-badge{
+  display:inline-block;border:1px solid var(--gold);
+  color:var(--gold);font-family:'Cinzel',serif;font-size:0.65rem;
+  letter-spacing:0.18em;padding:0.35em 1.2em;margin-bottom:1.8rem;
+}
+.hero-title{
+  font-family:'Cinzel',serif;font-size:clamp(2rem,5vw,3.6rem);
+  font-weight:700;color:#fff;line-height:1.15;margin-bottom:0.6rem;
+  text-shadow:0 0 60px rgba(201,168,76,0.3);
+}
+.hero-subtitle{
+  font-family:'Cinzel',serif;font-size:clamp(0.85rem,1.8vw,1.15rem);
+  color:var(--gold);font-weight:400;margin-bottom:1rem;line-height:1.5;
+}
+.hero-sub2{
+  font-family:'IM Fell English',serif;font-style:italic;
+  font-size:1.05rem;color:rgba(245,240,232,0.55);margin-bottom:2rem;
+}
+.seldon-eq{
+  font-family:'Courier New',monospace;font-size:1rem;
+  background:rgba(201,168,76,0.08);border:1px solid rgba(201,168,76,0.25);
+  border-radius:6px;padding:0.8rem 1.5rem;display:inline-block;margin-bottom:2rem;
+  color:var(--gold2);animation:eq-glow 4s ease-in-out infinite;
+}
+@keyframes eq-glow{0%,100%{box-shadow:0 0 10px rgba(201,168,76,0.1)}50%{box-shadow:0 0 30px rgba(201,168,76,0.3)}}
+.hero-metrics{display:flex;gap:2rem;justify-content:center;flex-wrap:wrap;margin-bottom:2rem}
+.hero-metric{text-align:center}
+.hero-metric-val{font-family:'Cinzel',serif;font-size:1.8rem;color:var(--gold);display:block}
+.hero-metric-lbl{font-size:0.7rem;letter-spacing:0.12em;color:rgba(245,240,232,0.45);text-transform:uppercase}
+.scroll-hint{color:rgba(245,240,232,0.3);font-size:0.75rem;letter-spacing:0.1em;animation:fade-pulse 2s ease-in-out infinite}
+@keyframes fade-pulse{0%,100%{opacity:0.3}50%{opacity:0.7}}
+
+/* ── LAYOUT ── */
+.layout{display:grid;grid-template-columns:265px 1fr;max-width:1400px;margin:0 auto}
+@media(max-width:900px){.layout{grid-template-columns:1fr}.sidebar{display:none}}
+
+/* ── SIDEBAR ── */
+.sidebar{
+  position:sticky;top:0;height:100vh;overflow-y:auto;
+  background:var(--navy2);border-right:1px solid rgba(201,168,76,0.12);
+  padding:2rem 1.2rem;
+}
+.sidebar::-webkit-scrollbar{width:4px}
+.sidebar::-webkit-scrollbar-thumb{background:rgba(201,168,76,0.2);border-radius:2px}
+.sidebar-logo{font-family:'Cinzel',serif;font-size:0.65rem;letter-spacing:0.18em;color:var(--gold);opacity:0.7;margin-bottom:1.5rem;border-bottom:1px solid rgba(201,168,76,0.15);padding-bottom:1rem;text-transform:uppercase}
+.toc-list{list-style:none}
+.toc-part{font-family:'Cinzel',serif;font-size:0.62rem;letter-spacing:0.15em;color:var(--gold);text-transform:uppercase;margin:1.2rem 0 0.4rem;opacity:0.8}
+.toc-list li a{display:block;font-size:0.8rem;color:rgba(245,240,232,0.5);text-decoration:none;padding:0.25rem 0.5rem;border-radius:3px;border-left:2px solid transparent;transition:all 0.2s;line-height:1.4}
+.toc-list li a:hover{color:var(--cream);border-left-color:var(--gold);background:rgba(201,168,76,0.08)}
+.toc-list li a.active{color:var(--gold);border-left-color:var(--gold);background:rgba(201,168,76,0.1)}
+
+/* ── MAIN CONTENT ── */
+.main-content{padding:4rem 4rem;max-width:900px}
+@media(max-width:1100px){.main-content{padding:3rem 2rem}}
+
+.section{margin-bottom:5rem}
+.part-header{border-top:1px solid rgba(201,168,76,0.3);padding-top:2.5rem;margin-bottom:3rem}
+.part-label{font-family:'Cinzel',serif;font-size:0.65rem;letter-spacing:0.2em;color:var(--gold);text-transform:uppercase;margin-bottom:0.5rem}
+.part-title{font-family:'Cinzel',serif;font-size:clamp(1.4rem,3vw,2.2rem);color:#fff;font-weight:600;margin-bottom:0.4rem;line-height:1.2}
+.part-sub{font-style:italic;color:rgba(245,240,232,0.5);font-size:0.95rem}
+
+.chapter-title{font-family:'Cinzel',serif;font-size:clamp(1.05rem,2vw,1.55rem);color:#fff;font-weight:600;margin:2.5rem 0 1.2rem;line-height:1.3;border-left:3px solid var(--gold);padding-left:1rem}
+.section-title{font-family:'EB Garamond',serif;font-size:1.05rem;font-weight:600;color:var(--gold2);margin:1.8rem 0 0.8rem;letter-spacing:0.03em}
+p{margin-bottom:1rem;color:rgba(245,240,232,0.88)}
+ul.bullets{margin:0.5rem 0 1rem 1.5rem}
+ul.bullets li{margin-bottom:0.4rem;color:rgba(245,240,232,0.8);font-size:0.95rem}
+ul.bullets li::marker{color:var(--gold)}
+
+/* ── TABLES ── */
+.data-table{width:100%;border-collapse:collapse;margin:1.2rem 0 0.5rem;font-size:0.82rem}
+.data-table th{background:var(--navy2);color:var(--gold);font-family:'Cinzel',serif;font-size:0.68rem;letter-spacing:0.08em;padding:0.6rem 0.8rem;text-align:left;border-bottom:1px solid rgba(201,168,76,0.3)}
+.data-table td{padding:0.5rem 0.8rem;border-bottom:1px solid rgba(201,168,76,0.08);color:rgba(245,240,232,0.8);vertical-align:top}
+.data-table tr:hover td{background:rgba(201,168,76,0.04)}
+.table-cap{font-style:italic;font-size:0.78rem;color:rgba(245,240,232,0.4);margin-bottom:1.5rem;margin-top:0.3rem}
+.table-wrap{overflow-x:auto;margin:1.2rem 0}
+
+/* ── EQUATIONS ── */
+.equation{font-family:'Courier New',monospace;font-size:0.9rem;background:rgba(201,168,76,0.06);border-left:3px solid var(--gold);padding:0.8rem 1.2rem;margin:1.2rem 0;color:var(--gold2);border-radius:0 4px 4px 0}
+
+/* ── CALLOUT BOXES ── */
+.callout{background:rgba(201,168,76,0.06);border:1px solid rgba(201,168,76,0.2);border-radius:6px;padding:1.2rem 1.5rem;margin:1.5rem 0}
+.callout-purple{background:rgba(106,76,201,0.08);border-color:rgba(138,106,233,0.25)}
+.callout-red{background:rgba(180,60,60,0.08);border-color:rgba(200,80,80,0.25)}
+.callout-green{background:rgba(60,180,100,0.08);border-color:rgba(80,200,120,0.25)}
+.callout-title{font-family:'Cinzel',serif;font-size:0.7rem;letter-spacing:0.15em;color:var(--gold);text-transform:uppercase;margin-bottom:0.6rem}
+.callout-purple .callout-title{color:var(--purple2)}
+.callout-red .callout-title{color:#c97c7c}
+.callout-green .callout-title{color:#7acb9a}
+
+/* ── LINEAGE TIMELINE ── */
+.timeline{position:relative;padding-left:2rem;margin:1.5rem 0}
+.timeline::before{content:'';position:absolute;left:7px;top:0;bottom:0;width:2px;background:linear-gradient(180deg,var(--gold),var(--purple2))}
+.timeline-item{position:relative;margin-bottom:1.5rem}
+.timeline-dot{position:absolute;left:-2rem;width:14px;height:14px;border-radius:50%;border:2px solid var(--gold);background:var(--navy);top:4px;transition:all 0.3s}
+.timeline-dot:hover{background:var(--gold);transform:scale(1.3)}
+.timeline-year{font-family:'Cinzel',serif;font-size:0.8rem;color:var(--gold);margin-bottom:0.2rem}
+.timeline-title{font-weight:600;color:var(--cream);margin-bottom:0.3rem;font-size:0.95rem}
+.timeline-desc{font-size:0.85rem;color:rgba(245,240,232,0.65);line-height:1.5}
+
+/* ── SECULAR CYCLE DIAGRAM ── */
+.cycle-diagram{background:rgba(7,24,64,0.6);border:1px solid rgba(201,168,76,0.15);border-radius:8px;padding:1.5rem;margin:1.5rem 0}
+.cycle-title{font-family:'Cinzel',serif;font-size:0.75rem;letter-spacing:0.12em;color:var(--gold);text-transform:uppercase;margin-bottom:1rem}
+.cycle-svg{width:100%;overflow:visible}
+
+/* ── AUC GAUGE ── */
+.gauge-section{display:flex;gap:2rem;align-items:center;flex-wrap:wrap;margin:1.5rem 0}
+.auc-gauge-wrap{text-align:center;flex-shrink:0}
+.auc-gauge-svg{}
+.gauge-label{font-family:'Cinzel',serif;font-size:0.7rem;letter-spacing:0.12em;color:var(--gold);text-transform:uppercase;margin-top:0.5rem}
+.gauge-stats{flex:1;min-width:200px}
+.gauge-stat-row{display:flex;justify-content:space-between;padding:0.4rem 0;border-bottom:1px solid rgba(201,168,76,0.1);font-size:0.85rem}
+.gauge-stat-label{color:rgba(245,240,232,0.6)}
+.gauge-stat-val{font-family:'Cinzel',serif;color:var(--gold);font-weight:600}
+
+/* ── MULE CHART ── */
+.mule-chart-wrap{background:rgba(7,24,64,0.6);border:1px solid rgba(106,76,201,0.2);border-radius:8px;padding:1.5rem;margin:1.5rem 0}
+.mule-chart-title{font-family:'Cinzel',serif;font-size:0.75rem;letter-spacing:0.12em;color:var(--purple2);text-transform:uppercase;margin-bottom:1rem}
+
+/* ── SCENARIO CARDS ── */
+.scenario-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;margin:1.5rem 0}
+.scenario-card{border:1px solid rgba(201,168,76,0.2);border-radius:6px;padding:1.2rem;background:rgba(7,24,64,0.4)}
+.scenario-card.stab{border-color:rgba(60,180,100,0.4);background:rgba(30,80,50,0.15)}
+.scenario-card.managed{border-color:rgba(201,168,76,0.35);background:rgba(40,50,20,0.1)}
+.scenario-card.collapse{border-color:rgba(200,80,80,0.35);background:rgba(80,20,20,0.12)}
+.scenario-prob{font-family:'Cinzel',serif;font-size:1.6rem;font-weight:700;margin-bottom:0.3rem}
+.scenario-card.stab .scenario-prob{color:var(--green)}
+.scenario-card.managed .scenario-prob{color:var(--gold)}
+.scenario-card.collapse .scenario-prob{color:#d07070}
+.scenario-name{font-family:'Cinzel',serif;font-size:0.7rem;letter-spacing:0.1em;text-transform:uppercase;margin-bottom:0.6rem;opacity:0.7}
+.scenario-desc{font-size:0.8rem;color:rgba(245,240,232,0.65);line-height:1.5}
+
+/* ── CONDITIONS GRID ── */
+.conditions-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:0.8rem;margin:1.5rem 0}
+.condition-card{border:1px solid rgba(201,168,76,0.15);border-radius:6px;padding:0.8rem 1rem;background:rgba(7,24,64,0.3)}
+.condition-id{font-family:'Cinzel',serif;font-size:1.2rem;color:var(--gold);font-weight:700;margin-bottom:0.2rem}
+.condition-name{font-size:0.75rem;color:var(--cream);font-weight:600;margin-bottom:0.4rem}
+.condition-status{font-size:0.7rem;letter-spacing:0.05em;padding:0.2em 0.5em;border-radius:3px;display:inline-block;margin-bottom:0.4rem}
+.status-partial{background:rgba(201,168,76,0.15);color:var(--gold2)}
+.status-fail{background:rgba(200,60,60,0.2);color:#d07070}
+.condition-detail{font-size:0.75rem;color:rgba(245,240,232,0.5)}
+
+/* ── REVEAL ANIMATION ── */
+.reveal{opacity:0;transform:translateY(20px);transition:opacity 0.6s ease,transform 0.6s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+/* ── FOOTER ── */
+.footer{border-top:1px solid rgba(201,168,76,0.2);padding:3rem;text-align:center;background:var(--navy2);font-size:0.78rem;color:rgba(245,240,232,0.4)}
+.footer-logo{font-family:'Cinzel',serif;font-size:1rem;letter-spacing:0.2em;color:var(--gold);margin-bottom:0.8rem}
+.footer-divider{border:none;border-top:1px solid rgba(201,168,76,0.15);margin:1rem auto;max-width:300px}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="particle"></div>
+  <div class="particle"></div>
+  <div class="particle"></div>
+  <div class="particle"></div>
+
+  <!-- Wave animation representing secular cycles -->
+  <div class="wave-container">
+    <svg class="wave-svg" viewBox="0 0 1440 200" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+      <defs>
+        <linearGradient id="waveGrad" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="rgba(201,168,76,0.6)"/>
+          <stop offset="50%" stop-color="rgba(106,76,201,0.4)"/>
+          <stop offset="100%" stop-color="rgba(76,184,106,0.5)"/>
+        </linearGradient>
+      </defs>
+      <path fill="none" stroke="url(#waveGrad)" stroke-width="2"
+        d="M0,100 C180,30 360,170 540,100 C720,30 900,170 1080,100 C1260,30 1360,130 1440,100" opacity="0.6">
+        <animate attributeName="d"
+          values="M0,100 C180,30 360,170 540,100 C720,30 900,170 1080,100 C1260,30 1360,130 1440,100;
+                  M0,100 C180,170 360,30 540,100 C720,170 900,30 1080,100 C1260,170 1360,70 1440,100;
+                  M0,100 C180,30 360,170 540,100 C720,30 900,170 1080,100 C1260,30 1360,130 1440,100"
+          dur="8s" repeatCount="indefinite"/>
+      </path>
+      <path fill="none" stroke="url(#waveGrad)" stroke-width="1.5"
+        d="M0,120 C240,60 480,180 720,120 C960,60 1200,180 1440,120" opacity="0.3">
+        <animate attributeName="d"
+          values="M0,120 C240,60 480,180 720,120 C960,60 1200,180 1440,120;
+                  M0,120 C240,180 480,60 720,120 C960,180 1200,60 1440,120;
+                  M0,120 C240,60 480,180 720,120 C960,60 1200,180 1440,120"
+          dur="12s" repeatCount="indefinite"/>
+      </path>
+    </svg>
+  </div>
+
+  <div class="hero-content">
+    <div class="hero-wp">BLUE LOTUS INTELLIGENCE · WORKING PAPER WP-004</div>
+    <div class="hero-badge">Foundation Thesis Pipeline · 2026</div>
+    <h1 class="hero-title">PSYCHOHISTORY<br>APPLIED</h1>
+    <div class="hero-subtitle">From Asimov's Fiction to Civilisational Prediction —<br>The Mathematical Case for Structural History</div>
+    <div class="hero-sub2">Six centuries of proto-psychohistory, waiting for a unifying framework.</div>
+    <div class="seldon-eq">Φ(C,t) = 0.32·I + 0.25·E + 0.18·S + 0.15·R + 0.10·K</div>
+    <div class="hero-metrics">
+      <div class="hero-metric">
+        <span class="hero-metric-val">10</span>
+        <span class="hero-metric-lbl">Chapters</span>
+      </div>
+      <div class="hero-metric">
+        <span class="hero-metric-val">0.81</span>
+        <span class="hero-metric-lbl">Model AUC</span>
+      </div>
+      <div class="hero-metric">
+        <span class="hero-metric-val">47</span>
+        <span class="hero-metric-lbl">Collapse Events</span>
+      </div>
+      <div class="hero-metric">
+        <span class="hero-metric-val">6</span>
+        <span class="hero-metric-lbl">Centuries of Lineage</span>
+      </div>
+      <div class="hero-metric">
+        <span class="hero-metric-val">32</span>
+        <span class="hero-metric-lbl">References</span>
+      </div>
+    </div>
+    <div class="scroll-hint">↓ SCROLL TO READ ↓</div>
+  </div>
+</section>
+
+<!-- LAYOUT -->
+<div class="layout">
+
+  <!-- SIDEBAR TOC -->
+  <nav class="sidebar">
+    <div class="sidebar-logo">Blue Lotus Intelligence</div>
+    <ul class="toc-list">
+      <li class="toc-part">Part I — Fiction & Mathematics</li>
+      <li><a href="#ch1">Ch 1: The Asimov Provocation</a></li>
+      <li><a href="#ch2">Ch 2: Three Conditions</a></li>
+      <li><a href="#ch3">Ch 3: Statistical Mechanics</a></li>
+      <li class="toc-part">Part II — Intellectual Lineage</li>
+      <li><a href="#ch4">Ch 4: Leontief I-O Analysis</a></li>
+      <li><a href="#ch5">Ch 5: Turchin's Cliodynamics</a></li>
+      <li><a href="#ch6">Ch 6: Full Lineage</a></li>
+      <li class="toc-part">Part III — Operationalisation</li>
+      <li><a href="#ch7">Ch 7: Seldon Φ Framework</a></li>
+      <li><a href="#ch8">Ch 8: Empirical Performance</a></li>
+      <li class="toc-part">Part IV — Limits & Philosophy</li>
+      <li><a href="#ch9">Ch 9: The Mule Problem</a></li>
+      <li><a href="#ch10">Ch 10: The Living Library</a></li>
+      <li class="toc-part">Appendices & References</li>
+      <li><a href="#appendices">Appendices A–D</a></li>
+      <li><a href="#references">References</a></li>
+    </ul>
+  </nav>
+
+  <!-- MAIN CONTENT -->
+  <main class="main-content">
+
+    <!-- ABSTRACT -->
+    <section class="section" id="abstract">
+      <div class="callout">
+        <div class="callout-title">Abstract</div>
+        <p>Isaac Asimov's psychohistory — the fictional science of predicting civilisational trajectories using mathematical laws applied to large populations — is not science fiction. It is a description of a project that multiple serious scholars have been pursuing, in different vocabularies and with different tools, for centuries. This working paper traces the intellectual lineage from Ibn Khaldun's Asabiyyah theory (14th century) through Leontief's input-output analysis (1941), Turchin's cliodynamics (2003–2023), and the Seldon Φ framework as the most complete current operationalisation.</p>
+        <p style="margin-bottom:0;margin-top:0.8rem">The mathematical engine of psychohistory is statistical mechanics. The paper identifies the three formal conditions under which structural prediction is valid, the three categories of failure, and the irreducible Mule Problem — the epistemological limit no mathematical model can transcend. It concludes by positioning the Living Library as the operational equivalent of Asimov's Second Foundation.</p>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════ PART I ═══════════════════════════════ -->
+    <div class="part-header reveal" id="part1">
+      <div class="part-label">Part I</div>
+      <div class="part-title">The Fiction and the Mathematics</div>
+      <div class="part-sub">The equations do not yet exist. But the project is not fiction.</div>
+    </div>
+
+    <section class="section reveal" id="ch1">
+      <h2 class="chapter-title">Chapter 1: Introduction — The Asimov Provocation</h2>
+      <p>In 1951, Isaac Asimov published Foundation, built around a single provocative premise: that a sufficiently advanced mathematical science, applied to large populations over long time horizons, could predict the trajectory of civilisation with quantitative precision. He called this science psychohistory.</p>
+      <p>The mathematician who developed it — Hari Seldon — was able to forecast not merely that the Galactic Empire would fall, but that it would fall within a specific timeframe, that the resulting dark age would last thirty thousand years unless a specific intervention was made, and that a single institution — the Foundation — could reduce that dark age to a mere thousand years.</p>
+      <div class="callout callout-purple">
+        <div class="callout-title">The Statistical Mechanics Insight</div>
+        <p>The premise is not absurd. The individual gas molecule is irreducibly unpredictable. The gas at equilibrium obeys precise mathematical laws. The same logic that allows physicists to derive the macroscopic behaviour of gases from the statistical properties of molecules allows structural historians to predict civilisational trajectories from aggregate institutional, demographic, and resource dynamics — even when individual human behaviour remains irreducibly unpredictable.</p>
+      </div>
+      <div class="section-title">The Claim of This Thesis</div>
+      <ul class="bullets">
+        <li><strong>Claim 1:</strong> Psychohistory is not science fiction — it is an incompletely formalised version of a project multiple serious scholars have been pursuing for six centuries</li>
+        <li><strong>Claim 2:</strong> The intellectual lineage Ibn Khaldun → Leontief → Turchin → Seldon Φ represents genuine scientific progress toward a quantitative science of civilisational dynamics</li>
+        <li><strong>Claim 3:</strong> The project has irreducible epistemological limits — most importantly, the Mule Problem — that no mathematical sophistication can overcome, and which must be formally acknowledged</li>
+      </ul>
+      <div class="callout">
+        <div class="callout-title">Why This Question Matters in 2026</div>
+        <p>The Seldon Φ current assessment of Φ(World, 2026) ≈ 0.31 against a survival threshold of Φ_crit = 0.95 describes a civilisation operating at approximately 33% of the resilience it requires for long-run stability. The question of whether structural prediction is possible is not academic — it is the prerequisite for any rational civilisational strategy.</p>
+      </div>
+    </section>
+
+    <section class="section reveal" id="ch2">
+      <h2 class="chapter-title">Chapter 2: Asimov's Original Formulation — Three Conditions</h2>
+      <p>Asimov's psychohistory rests on three conditions that delimit the domain of valid civilisational prediction. These were not formally stated in a single place, but can be extracted from the narrative logic of the Foundation series.</p>
+      <div class="section-title">Condition 1: The Large Population Requirement</div>
+      <p>Asimov explicitly set psychohistory in a Galactic civilisation of 100 quintillion human beings. This was not arbitrary world-building — it was a formal requirement. The law of large numbers states that as sample size increases, the aggregate behaviour of a random process converges to its expected value with increasing precision. The minimum viable population for psychohistorical analysis is approximately 10 million — the threshold below which individual variance dominates aggregate behaviour.</p>
+      <div class="section-title">Condition 2: The Ignorance Requirement</div>
+      <p>The subjects of a psychohistorical prediction must not know the prediction — otherwise the prediction becomes self-defeating. This is the observer effect applied to civilisational dynamics, and it has a formal analogue in the sociology of forecasting: reflexive predictions alter the systems they describe.</p>
+      <div class="callout callout-purple">
+        <div class="callout-title">The Intelligence Classification Corollary</div>
+        <p>The CivilisationOS architecture maintains the Living Library and its analytical outputs as classified intelligence rather than public-facing assessments. Publishing a Φ score of 0.22 for a fragile state would likely trigger capital flight, political instability, and self-fulfilling collapse — the prediction causing the outcome it describes. Condition 2 is the formal argument for this design choice.</p>
+      </div>
+      <div class="section-title">Condition 3: Data Completeness</div>
+      <p>A psychohistorical model is only as good as the historical record on which it is trained. Contemporary civilisational analysis operates with at most 5,000 years of partial records, with systematic quantitative data available only for the last 200 years, and with many critical variables — particularly in autocratic states that actively manage their statistical outputs — either unavailable or unreliable. This is the primary motivation for the SRIS taxonomy and the Uncertainty-Weighted Data Architecture.</p>
+      <div class="section-title">Where Asimov Departs from Valid Science</div>
+      <ul class="bullets">
+        <li><strong>Closed system assumption:</strong> Real civilisations are open systems subject to exogenous shocks; Asimov's Galactic Empire has no external enemy</li>
+        <li><strong>Precision of prediction:</strong> Real chaotic systems cannot support 1,000-year scripted intervention points; long-horizon trajectory is possible, detail precision is not</li>
+        <li><strong>The Mule Problem:</strong> Acknowledged in narrative as a catastrophic exception, but not formalised as a structural feature — this thesis does that</li>
+      </ul>
+    </section>
+
+    <section class="section reveal" id="ch3">
+      <h2 class="chapter-title">Chapter 3: Statistical Mechanics as the Mathematical Foundation</h2>
+      <p>The mathematical engine of psychohistory is statistical mechanics — the branch of physics that derives macroscopic properties of matter from the statistical behaviour of its microscopic constituents.</p>
+      <div class="section-title">The Boltzmann Insight</div>
+      <p>Ludwig Boltzmann (1844–1906) demonstrated that macroscopic properties of a gas could be derived mathematically from the statistical behaviour of individual molecules, even though no individual molecule's trajectory could be predicted. The Maxwell-Boltzmann distribution describes the probability distribution of molecular velocities with arbitrary precision — without knowing any individual molecule's velocity.</p>
+      <div class="equation">P(X > x) ≈ exp(−x / kT)  [Boltzmann distribution, analogical form]</div>
+      <div class="equation">P(Φ &lt; Φ_crit | I, E, S, R, K) = f(structural variables)  [Seldon form]</div>
+
+      <div class="section-title">Three Conditions for Valid Statistical Prediction of Social Systems</div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead><tr><th>Statistical Mechanics Condition</th><th>Asimov Condition</th><th>Seldon Φ Application</th></tr></thead>
+          <tbody>
+            <tr><td>Large N (law of large numbers)</td><td>Large population</td><td>Minimum ~10M population for Φ validity</td></tr>
+            <tr><td>System closure</td><td>Ignorance of prediction</td><td>UWDA manages open-system shocks via trust weights</td></tr>
+            <tr><td>Sufficient data for distribution</td><td>Data completeness</td><td>SRIS 34-category taxonomy; UWDA calibration</td></tr>
+            <tr><td>Ergodicity (time = ensemble average)</td><td>Historical regularity</td><td>47-event collapse dataset provides empirical base</td></tr>
+            <tr><td>No phase transitions (Mule equivalent)</td><td>—</td><td>Formalised separately as irreducible limit</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-cap">Table 3.1 — Mapping statistical mechanics conditions to psychohistorical conditions to Seldon Φ</p>
+    </section>
+
+    <!-- ═══════════════════════════════ PART II ═══════════════════════════════ -->
+    <div class="part-header reveal" id="part2">
+      <div class="part-label">Part II</div>
+      <div class="part-title">The Intellectual Lineage</div>
+      <div class="part-sub">Six centuries of proto-psychohistory, waiting for a unifying framework.</div>
+    </div>
+
+    <!-- Visual timeline -->
+    <div class="reveal" style="margin-bottom:3rem">
+      <div class="cycle-title" style="font-family:'Cinzel',serif;font-size:0.75rem;letter-spacing:0.12em;color:var(--gold);text-transform:uppercase;margin-bottom:1.2rem">Intellectual Lineage — 700 Years of Civilisational Theory</div>
+      <div class="timeline">
+        <div class="timeline-item reveal">
+          <div class="timeline-dot" style="border-color:var(--gold)"></div>
+          <div class="timeline-year">1377 CE</div>
+          <div class="timeline-title">Ibn Khaldun — Muqaddimah</div>
+          <div class="timeline-desc">First systematic theory of civilisational dynamics. Asabiyyah (social cohesion) as the engine of dynastic cycles. 120-year cyclical model. Direct ancestor of the Seldon Φ S variable.</div>
+        </div>
+        <div class="timeline-item reveal">
+          <div class="timeline-dot" style="border-color:#a070d0"></div>
+          <div class="timeline-year">1918 · 1934–1961</div>
+          <div class="timeline-title">Spengler · Toynbee — Morphological History</div>
+          <div class="timeline-desc">Spengler: civilisations as organic cycles. Toynbee: challenge-response model; creative minorities determine survival. Toynbee's creative minority → Seldon Φ I variable.</div>
+        </div>
+        <div class="timeline-item reveal">
+          <div class="timeline-dot" style="border-color:var(--gold2)"></div>
+          <div class="timeline-year">1941</div>
+          <div class="timeline-title">Leontief — Input-Output Analysis</div>
+          <div class="timeline-desc">42-sector structural model of the US economy. First quantitative map of civilisational interdependence. Leontief inverse → SRIS Chokepoint Analysis. Nobel Prize 1973.</div>
+        </div>
+        <div class="timeline-item reveal">
+          <div class="timeline-dot" style="border-color:#7a90c0"></div>
+          <div class="timeline-year">1961 · 1988</div>
+          <div class="timeline-title">Quigley · Tainter — Institutions & Complexity</div>
+          <div class="timeline-desc">Quigley: instruments of expansion → vested interests (institutional decay). Tainter: marginal returns on complexity → collapse threshold. Both → Seldon Φ I variable.</div>
+        </div>
+        <div class="timeline-item reveal">
+          <div class="timeline-dot" style="border-color:var(--green)"></div>
+          <div class="timeline-year">2003–2023</div>
+          <div class="timeline-title">Turchin — Cliodynamics</div>
+          <div class="timeline-desc">Secular cycle model (200–300 yr integration/disintegration). Elite overproduction as primary instability driver. 2010 prediction of US instability in 2020s — validated. Direct ancestor of Seldon Φ E variable.</div>
+        </div>
+        <div class="timeline-item reveal">
+          <div class="timeline-dot" style="border-color:var(--gold);background:var(--gold)"></div>
+          <div class="timeline-year">2026</div>
+          <div class="timeline-title">Seldon Φ — The Operationalisation</div>
+          <div class="timeline-desc">Synthesis of all five lineages into a composite civilisational resilience index. AUC = 0.81 on 47-event backtesting dataset. Φ(World, 2026) ≈ 0.31. Φ_crit = 0.95.</div>
+        </div>
+      </div>
+    </div>
+
+    <section class="section reveal" id="ch4">
+      <h2 class="chapter-title">Chapter 4: Proto-Psychohistory I — Leontief Input-Output Analysis</h2>
+      <p>The most rigorous proto-psychohistory developed in the 20th century was not written by a historian or a science fiction author. It was written by an economist. Wassily Leontief's input-output analysis, first applied to the 1941 US economy, represented the most complete mathematical model of a civilisational system's structural interdependencies ever constructed.</p>
+      <div class="section-title">The Leontief System</div>
+      <p>Leontief divided the national economy into 42 sectors and measured commodity flows between every pair. The result: a 42×42 matrix of technical coefficients a_ij — the fraction of sector j's output requiring sector i's input. This matrix captures the structural interdependence of the entire economy in a single mathematical object.</p>
+      <div class="equation">x = Ax + d  →  x = (I − A)⁻¹ · d  [Leontief system]</div>
+      <p>The Leontief inverse L = (I − A)⁻¹ shows the total economy-wide effects of a unit change in any sector's final demand. Sectors with high column sums in L are civilisational chokepoints — a concept directly inherited by the SRIS Concentration Risk Index.</p>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead><tr><th>I-O Analysis Feature</th><th>SRIS/CivilisationOS Equivalent</th><th>Enhancement</th></tr></thead>
+          <tbody>
+            <tr><td>42 economic sectors</td><td>34-category SRIS taxonomy</td><td>Includes non-economic variables: military, social, environmental</td></tr>
+            <tr><td>Technical coefficient matrix A</td><td>Global Dependency Matrix (GDM)</td><td>Cross-civilisational flows, not just domestic</td></tr>
+            <tr><td>Leontief inverse (I−A)⁻¹</td><td>Chokepoint Analysis / CRI</td><td>Extended to geopolitical and resource chokepoints</td></tr>
+            <tr><td>Single-period snapshot</td><td>Time series with Φ trajectory</td><td>Dynamic forecasting capability added</td></tr>
+            <tr><td>US domestic economy</td><td>86-nation global system</td><td>Civilisational scope vs. national scope</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-cap">Table 4.1 — Leontief I-O analysis vs. SRIS/CivilisationOS framework</p>
+    </section>
+
+    <section class="section reveal" id="ch5">
+      <h2 class="chapter-title">Chapter 5: Proto-Psychohistory II — Turchin's Cliodynamics</h2>
+      <p>Peter Turchin's cliodynamics produced the first empirically validated quantitative model of civilisational instability cycles, with a specificity that allowed for falsifiable prediction. His core finding: agrarian states exhibit a recurrent 200–300 year cycle of integration and disintegration, driven by population growth, agricultural surplus, state capacity, and elite competition.</p>
+
+      <!-- SECULAR CYCLE DIAGRAM -->
+      <div class="cycle-diagram reveal" id="cycle-diagram">
+        <div class="cycle-title">Turchin Secular Cycle — 200-Year Pattern</div>
+        <svg class="cycle-svg" viewBox="0 0 700 220" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="cycleGrad" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#4cc87a"/>
+              <stop offset="35%" stop-color="#c9a84c"/>
+              <stop offset="65%" stop-color="#c94c4c"/>
+              <stop offset="100%" stop-color="#6a4cc9"/>
+            </linearGradient>
+          </defs>
+          <!-- Axes -->
+          <line x1="60" y1="20" x2="60" y2="180" stroke="rgba(201,168,76,0.3)" stroke-width="1.5"/>
+          <line x1="60" y1="180" x2="680" y2="180" stroke="rgba(201,168,76,0.3)" stroke-width="1.5"/>
+          <!-- Y label -->
+          <text x="30" y="100" fill="rgba(245,240,232,0.35)" font-size="9" font-family="Courier New" text-anchor="middle" transform="rotate(-90,30,100)">Stability / Cohesion</text>
+          <text x="370" y="200" fill="rgba(245,240,232,0.35)" font-size="9" font-family="Courier New" text-anchor="middle">Time (200-300 year cycle)</text>
+          <!-- Cycle curve (sinusoidal-ish, annotated) -->
+          <!-- Expansion: 0-100 yr; Stagflation: 100-150 yr; Crisis: 150-200 yr; Depression: 200-250 yr -->
+          <path d="M 70 160 C 120 160 170 40 240 40 C 280 40 320 80 360 110 C 400 140 430 170 480 175 C 520 180 540 185 580 190 C 610 190 640 170 680 140"
+            stroke="url(#cycleGrad)" stroke-width="2.5" fill="none"/>
+          <!-- Phase labels + shading -->
+          <rect x="70" y="20" width="170" height="160" fill="rgba(76,200,122,0.05)" rx="2"/>
+          <text x="155" y="170" fill="rgba(76,200,122,0.6)" font-size="9" font-family="Cinzel, serif" text-anchor="middle">EXPANSION</text>
+          <text x="155" y="182" fill="rgba(76,200,122,0.4)" font-size="8" font-family="Courier New" text-anchor="middle">~100 yr</text>
+          <rect x="240" y="20" width="120" height="160" fill="rgba(201,168,76,0.05)" rx="2"/>
+          <text x="300" y="170" fill="rgba(201,168,76,0.6)" font-size="9" font-family="Cinzel, serif" text-anchor="middle">STAGFLATION</text>
+          <text x="300" y="182" fill="rgba(201,168,76,0.4)" font-size="8" font-family="Courier New" text-anchor="middle">~50 yr</text>
+          <rect x="360" y="20" width="130" height="160" fill="rgba(201,76,76,0.06)" rx="2"/>
+          <text x="425" y="170" fill="rgba(201,76,76,0.6)" font-size="9" font-family="Cinzel, serif" text-anchor="middle">CRISIS</text>
+          <text x="425" y="182" fill="rgba(201,76,76,0.4)" font-size="8" font-family="Courier New" text-anchor="middle">~50 yr</text>
+          <rect x="490" y="20" width="190" height="160" fill="rgba(106,76,201,0.06)" rx="2"/>
+          <text x="585" y="170" fill="rgba(106,76,201,0.6)" font-size="9" font-family="Cinzel, serif" text-anchor="middle">DEPRESSION/RESET</text>
+          <text x="585" y="182" fill="rgba(106,76,201,0.4)" font-size="8" font-family="Courier New" text-anchor="middle">~50+ yr</text>
+          <!-- Key data points -->
+          <circle cx="240" cy="40" r="4" fill="var(--green)"/>
+          <text x="243" y="35" fill="rgba(76,200,122,0.7)" font-size="8" font-family="Courier New">Φ peak</text>
+          <circle cx="480" cy="175" r="4" fill="var(--red)"/>
+          <text x="483" y="170" fill="rgba(200,80,80,0.7)" font-size="8" font-family="Courier New">Φ nadir</text>
+        </svg>
+      </div>
+
+      <div class="section-title">Elite Overproduction: The Key Driver</div>
+      <p>Turchin's most important analytical contribution: elite overproduction occurs when the rate of elite formation exceeds the rate of elite position creation — when there are more people with elite aspirations and networks than there are elite positions available. This is directly captured in the Seldon Φ E variable.</p>
+      <div class="equation">E = 1 − min(1, (Elite_aspirants / Elite_positions − 1) × α)</div>
+
+      <div class="callout callout-green">
+        <div class="callout-title">The 2010 Prediction: Validated</div>
+        <p>In 2010, Turchin published a commentary in <em>Nature</em> predicting severe US political instability in the 2020s, based on cliodynamic secular cycle analysis — noting that indicators of elite overproduction (rising wealth inequality, political polarisation, aspirants to elite positions relative to available slots) had been building since the 1980s.</p>
+        <p style="margin-bottom:0;margin-top:0.5rem">Outcome: contested elections, a violent assault on the legislative building, record political polarisation, and rising populist movements throughout 2016–2024. Turchin's prediction, made in 2010, is the closest thing to a real-world Seldon Crisis that contemporary political science has produced.</p>
+      </div>
+    </section>
+
+    <section class="section reveal" id="ch6">
+      <h2 class="chapter-title">Chapter 6: The Full Intellectual Lineage</h2>
+      <p>The psychohistorical tradition extends far beyond Leontief and Turchin. Six centuries of civilisational theorists have been working on the same fundamental problem. The Seldon Φ framework synthesises all of them.</p>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead><tr><th>Theorist</th><th>Period</th><th>Core Concept</th><th>Seldon Φ Variable</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Ibn Khaldun</strong></td><td>14th century</td><td>Asabiyyah (social cohesion drives dynastic cycles)</td><td><strong style="color:var(--gold)">S — Social Cohesion (0.18)</strong></td></tr>
+            <tr><td>Oswald Spengler</td><td>1918</td><td>Civilisations as organic cycles (Spring–Winter)</td><td>Rejected (determinism); Winter ≠ inevitable</td></tr>
+            <tr><td><strong>Arnold Toynbee</strong></td><td>1934–1961</td><td>Challenge-response; creative minorities</td><td><strong style="color:var(--gold)">I — Institutional Resilience (0.32)</strong></td></tr>
+            <tr><td><strong>Carroll Quigley</strong></td><td>1961</td><td>Instruments of expansion → vested interests</td><td>I — decay sub-indicator</td></tr>
+            <tr><td><strong>Wassily Leontief</strong></td><td>1941</td><td>Input-output structural interdependence</td><td>SRIS / GDM architecture</td></tr>
+            <tr><td><strong>Joseph Tainter</strong></td><td>1988</td><td>Marginal returns on complexity</td><td>I — administrative efficiency sub-indicator</td></tr>
+            <tr><td><strong>Jared Diamond</strong></td><td>2005</td><td>Environmental collapse factors</td><td><strong style="color:var(--gold)">R — Resource Security (0.15)</strong></td></tr>
+            <tr><td><strong>Peter Turchin</strong></td><td>2003–2023</td><td>Secular cycles; elite overproduction</td><td><strong style="color:var(--gold)">E — Elite Overproduction (0.25)</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-cap">Table 6.1 — Full intellectual lineage of Seldon Φ: theorist, concept, and Φ variable mapping</p>
+
+      <div class="callout callout-purple">
+        <div class="callout-title">Ibn Khaldun: The Original Psychohistorian</div>
+        <p>The most important precursor to psychohistory was a 14th-century Tunisian polymath. Ibn Khaldun's <em>Muqaddimah</em> (1377) contains the first systematic theory of civilisational dynamics. His central concept, Asabiyyah — social cohesion, group solidarity, the capacity for collective action — is the direct ancestor of the Seldon Φ S variable. Ibn Khaldun's theory: civilisations begin with high Asabiyyah; ruling, they grow soft and factionalised; Asabiyyah declines; they are conquered by the next wave of high-Asabiyyah challengers. The cycle repeats with a period of approximately three generations (120 years). This is not metaphor — it is a causal mechanism, identified empirically from the history of North Africa and the Middle East.</p>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════ PART III ═══════════════════════════════ -->
+    <div class="part-header reveal" id="part3">
+      <div class="part-label">Part III</div>
+      <div class="part-title">The Operationalisation</div>
+      <div class="part-sub">Where the lineage becomes measurement, and measurement becomes forecast.</div>
+    </div>
+
+    <section class="section reveal" id="ch7">
+      <h2 class="chapter-title">Chapter 7: Seldon Φ as the Operationalisation of Psychohistory</h2>
+      <p>The Seldon Φ framework is the most complete current operationalisation of the psychohistorical project. It synthesises the full intellectual lineage into a single composite index with formal variable specifications, explicit weighting derived from empirical calibration on 47 collapse events, and a mathematical threshold — Φ_crit = 0.95 — that defines the boundary of civilisational long-run stability.</p>
+      <div class="equation">Φ(C, t) = 0.32·I + 0.25·E + 0.18·S + 0.15·R + 0.10·K</div>
+      <p>The weights — 0.32, 0.25, 0.18, 0.15, 0.10 — reflect the variance explained by each component in the collapse dataset via principal component analysis. Institutional Resilience is the dominant variable because institutional failure is the common pathway through which all other deteriorations express themselves before collapse.</p>
+
+      <div class="section-title">The Five Seldon Conditions (2026 Status)</div>
+      <div class="conditions-grid reveal">
+        <div class="condition-card">
+          <div class="condition-id">S1</div>
+          <div class="condition-name">Institutional Sovereignty</div>
+          <div class="condition-status status-partial">PARTIAL</div>
+          <div class="condition-detail">I ≥ 0.55 required. 42 of 86 nations compliant. Rule of law + democratic accountability.</div>
+        </div>
+        <div class="condition-card">
+          <div class="condition-id">S2</div>
+          <div class="condition-name">Elite Circulation</div>
+          <div class="condition-status status-partial">PARTIAL</div>
+          <div class="condition-detail">E ≥ 0.60 required. 38 of 86 nations compliant. Elite mobility + low overproduction.</div>
+        </div>
+        <div class="condition-card">
+          <div class="condition-id">S3</div>
+          <div class="condition-name">Social Solidarity</div>
+          <div class="condition-status status-partial">PARTIAL</div>
+          <div class="condition-detail">S ≥ 0.45 required. 51 of 86 nations compliant. Interpersonal trust + cohesion.</div>
+        </div>
+        <div class="condition-card">
+          <div class="condition-id">S4</div>
+          <div class="condition-name">Resource Sufficiency</div>
+          <div class="condition-status status-partial">PARTIAL</div>
+          <div class="condition-detail">R ≥ 0.50 required. 44 of 86 nations compliant. Food, water, energy security.</div>
+        </div>
+        <div class="condition-card" style="border-color:rgba(200,80,80,0.3);background:rgba(80,20,20,0.12)">
+          <div class="condition-id" style="color:#d07070">S5</div>
+          <div class="condition-name">Gaia Mandate</div>
+          <div class="condition-status status-fail">⚠ FAIL</div>
+          <div class="condition-detail">R_bio ≥ 0.40 required. Only 12 of 86 nations compliant. Biosecurity + environmental governance critically inadequate.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section reveal" id="ch8">
+      <h2 class="chapter-title">Chapter 8: Empirical Performance and Comparative Validation</h2>
+      <p>The Seldon Φ framework's empirical claims are specific enough to be falsifiable and have been subjected to two forms of validation: backtesting against the 47-event historical collapse dataset and prospective comparison against Turchin's cliodynamic predictions.</p>
+
+      <!-- AUC GAUGE + STATS -->
+      <div class="gauge-section reveal" id="auc-gauge-section">
+        <div class="auc-gauge-wrap">
+          <svg class="auc-gauge-svg" viewBox="0 0 200 120" width="220" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="gaugeArcGrad" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#c94c4c"/>
+                <stop offset="50%" stop-color="#c9a84c"/>
+                <stop offset="100%" stop-color="#4cc87a"/>
+              </linearGradient>
+            </defs>
+            <!-- Background arc -->
+            <path d="M 20 100 A 80 80 0 0 1 180 100" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="14" stroke-linecap="round"/>
+            <!-- Value arc (AUC=0.81 → ~145° of 180°) -->
+            <path id="auc-arc" d="M 20 100 A 80 80 0 0 1 180 100" fill="none" stroke="url(#gaugeArcGrad)" stroke-width="14" stroke-linecap="round"
+              stroke-dasharray="251" stroke-dashoffset="251" style="transition:stroke-dashoffset 2s ease 0.3s"/>
+            <!-- Needle -->
+            <g id="auc-needle" transform="rotate(-90, 100, 100)" style="transition:transform 2s ease 0.3s">
+              <line x1="100" y1="100" x2="100" y2="30" stroke="var(--gold)" stroke-width="2.5" stroke-linecap="round"/>
+              <circle cx="100" cy="100" r="5" fill="var(--gold)"/>
+            </g>
+            <!-- Labels -->
+            <text x="18" y="115" fill="rgba(245,240,232,0.35)" font-size="9" font-family="Courier New" text-anchor="middle">0.5</text>
+            <text x="100" y="24" fill="rgba(245,240,232,0.35)" font-size="9" font-family="Courier New" text-anchor="middle">0.75</text>
+            <text x="182" y="115" fill="rgba(245,240,232,0.35)" font-size="9" font-family="Courier New" text-anchor="middle">1.0</text>
+            <!-- Value label -->
+            <text x="100" y="85" fill="var(--gold)" font-size="22" font-family="Cinzel, serif" text-anchor="middle" font-weight="700">0.81</text>
+            <text x="100" y="100" fill="rgba(245,240,232,0.5)" font-size="9" font-family="Courier New" text-anchor="middle">AUC</text>
+          </svg>
+          <div class="gauge-label">ROC AUC Performance</div>
+        </div>
+        <div class="gauge-stats">
+          <div class="gauge-stat-row">
+            <span class="gauge-stat-label">AUC (ROC)</span>
+            <span class="gauge-stat-val">0.81</span>
+          </div>
+          <div class="gauge-stat-row">
+            <span class="gauge-stat-label">Sensitivity (Φ &lt; 0.40 threshold)</span>
+            <span class="gauge-stat-val">0.74</span>
+          </div>
+          <div class="gauge-stat-row">
+            <span class="gauge-stat-label">Specificity</span>
+            <span class="gauge-stat-val">0.83</span>
+          </div>
+          <div class="gauge-stat-row">
+            <span class="gauge-stat-label">Precision (when predicts collapse)</span>
+            <span class="gauge-stat-val">0.68</span>
+          </div>
+          <div class="gauge-stat-row">
+            <span class="gauge-stat-label">Correlation with Turchin index</span>
+            <span class="gauge-stat-val">0.74</span>
+          </div>
+          <div class="gauge-stat-row" style="border-color:rgba(200,80,80,0.2)">
+            <span class="gauge-stat-label" style="color:rgba(200,120,120,0.8)">Unexplained variance (Mule gap)</span>
+            <span class="gauge-stat-val" style="color:#d07070">0.19</span>
+          </div>
+        </div>
+      </div>
+      <p class="table-cap">Table 8.1 — Seldon Φ empirical performance metrics on 47-event collapse backtesting dataset</p>
+
+      <div class="section-title">Known Structural Failure Modes</div>
+      <ul class="bullets">
+        <li><strong>Mule events (8%):</strong> Individual leaders who reversed structural trajectories — Deng Xiaoping's 1978 reforms reversed a Φ trajectory pointing toward collapse; Churchill's wartime leadership raised UK institutional resilience beyond what structural indicators predicted</li>
+        <li><strong>Phase-transition events (6%):</strong> Non-linear exogenous shocks — the Black Death (1347), Mongol invasions (1206–1368), COVID-19 — where shocks disrupted structural equilibria faster than the measurement window could detect</li>
+        <li><strong>Data failure events (5%):</strong> Cases where historical data quality was insufficient for accurate retrospective Φ computation — primarily pre-modern cases where administrative records are fragmentary</li>
+      </ul>
+    </section>
+
+    <!-- ═══════════════════════════════ PART IV ═══════════════════════════════ -->
+    <div class="part-header reveal" id="part4">
+      <div class="part-label">Part IV</div>
+      <div class="part-title">Limits and Philosophy</div>
+      <div class="part-sub">The most honest part of any predictive science is its account of what it cannot predict.</div>
+    </div>
+
+    <section class="section reveal" id="ch9">
+      <h2 class="chapter-title">Chapter 9: The Mule Problem — Epistemological Limits of Prediction</h2>
+      <p>In Asimov's Foundation series, the Mule is a mutant with the ability to alter human emotions, subverting the rational actor assumptions on which psychohistory is built. The Seldon Plan was designed to be robust to any individual human action, because psychohistory is statistical: no individual can matter more than the aggregate. The Mule is the catastrophic exception.</p>
+      <p>The Mule is not a plot device. It is a formal recognition of the fundamental epistemological limit of statistical prediction applied to human systems.</p>
+
+      <!-- MULE CHART -->
+      <div class="mule-chart-wrap reveal">
+        <div class="mule-chart-title">The Mule Problem — Structural Trajectory vs. Individual Shock</div>
+        <svg viewBox="0 0 700 220" width="100%" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="structGrad" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="rgba(201,168,76,0.8)"/>
+              <stop offset="100%" stop-color="rgba(201,76,76,0.8)"/>
+            </linearGradient>
+          </defs>
+          <!-- Axes -->
+          <line x1="60" y1="20" x2="60" y2="185" stroke="rgba(201,168,76,0.25)" stroke-width="1.5"/>
+          <line x1="60" y1="185" x2="680" y2="185" stroke="rgba(201,168,76,0.25)" stroke-width="1.5"/>
+          <text x="30" y="103" fill="rgba(245,240,232,0.3)" font-size="9" font-family="Courier New" text-anchor="middle" transform="rotate(-90,30,103)">Φ (Civilisational Resilience)</text>
+          <text x="370" y="205" fill="rgba(245,240,232,0.3)" font-size="9" font-family="Courier New" text-anchor="middle">Time →</text>
+          <!-- Y axis labels -->
+          <text x="55" y="28" fill="rgba(245,240,232,0.3)" font-size="8" font-family="Courier New" text-anchor="end">0.95</text>
+          <line x1="58" y1="25" x2="680" y2="25" stroke="rgba(76,200,122,0.1)" stroke-width="1" stroke-dasharray="4,4"/>
+          <text x="55" y="103" fill="rgba(245,240,232,0.3)" font-size="8" font-family="Courier New" text-anchor="end">0.50</text>
+          <text x="55" y="155" fill="rgba(245,240,232,0.3)" font-size="8" font-family="Courier New" text-anchor="end">0.25</text>
+          <line x1="58" y1="152" x2="680" y2="152" stroke="rgba(200,80,80,0.12)" stroke-width="1" stroke-dasharray="4,4"/>
+          <!-- Structural trajectory (declining) -->
+          <path d="M 70 90 C 150 95 250 110 350 125 C 420 135 480 148 550 156 C 600 162 640 168 680 172"
+            stroke="url(#structGrad)" stroke-width="2" fill="none" stroke-dasharray="6,4" opacity="0.7"/>
+          <!-- Mule intervention (Deng: positive shock) -->
+          <circle cx="350" cy="125" r="5" fill="var(--purple2)"/>
+          <line x1="350" y1="125" x2="350" y2="65" stroke="var(--purple2)" stroke-width="1.5" stroke-dasharray="3,3"/>
+          <text x="355" y="60" fill="var(--purple2)" font-size="9" font-family="Courier New">δ_M (Deng, +)</text>
+          <!-- Post-Mule actual trajectory (positive) -->
+          <path d="M 350 65 C 420 60 480 55 550 52 C 600 50 640 48 680 47"
+            stroke="var(--green)" stroke-width="2.5" fill="none"/>
+          <!-- Mule intervention (Gorbachev: accelerated negative) -->
+          <circle cx="200" cy="105" r="5" fill="#d07070"/>
+          <line x1="200" y1="105" x2="200" y2="148" stroke="#d07070" stroke-width="1.5" stroke-dasharray="3,3"/>
+          <text x="205" y="143" fill="#d07070" font-size="9" font-family="Courier New">δ_M (Gorb, −)</text>
+          <!-- Post-Mule actual trajectory (negative) -->
+          <path d="M 200 148 C 240 162 290 172 350 178"
+            stroke="#d07070" stroke-width="2.5" fill="none"/>
+          <!-- Labels -->
+          <text x="68" y="87" fill="rgba(201,168,76,0.6)" font-size="8" font-family="Courier New">Φ_structural</text>
+          <text x="68" y="97" fill="rgba(201,168,76,0.4)" font-size="8" font-family="Courier New">(model prediction)</text>
+          <text x="555" y="45" fill="rgba(76,200,122,0.7)" font-size="8" font-family="Courier New">Actual (Deng path)</text>
+          <!-- δ_mule band -->
+          <text x="570" y="168" fill="rgba(201,168,76,0.3)" font-size="8" font-family="Courier New">δ_mule ±0.05–0.08</text>
+          <!-- Threshold labels -->
+          <text x="60" y="22" fill="rgba(76,200,122,0.4)" font-size="8" font-family="Courier New">Φ_crit = 0.95</text>
+          <text x="60" y="149" fill="rgba(200,80,80,0.4)" font-size="8" font-family="Courier New">No-return boundary</text>
+        </svg>
+      </div>
+
+      <div class="section-title">The Formal Uncertainty Bound</div>
+      <div class="equation">Φ_actual ∈ [Φ_predicted − δ_mule, Φ_predicted + δ_mule]</div>
+      <div class="equation">δ_mule ≈ 0.05–0.08  for highly concentrated power structures</div>
+      <div class="equation">δ_mule ≈ 0.01–0.03  for distributed institutional systems</div>
+
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead><tr><th>Historical Mule</th><th>Structural Φ Trajectory</th><th>Actual Outcome</th><th>Model Error</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Deng Xiaoping (1978)</strong></td><td>Φ → collapse from Cultural Revolution</td><td>Reform → 40-year growth</td><td>Predicted collapse; Deng reversed it</td></tr>
+            <tr><td>Churchill (1940–45)</td><td>UK Φ declining under German pressure</td><td>Sustained resistance; Allied victory</td><td>Underestimated charismatic mobilisation</td></tr>
+            <tr><td>Gorbachev (1985–91)</td><td>USSR Φ on managed decline trajectory</td><td>Rapid collapse (faster than predicted)</td><td>Reform accelerated collapse beyond projections</td></tr>
+            <tr><td>Caesar (49–44 BCE)</td><td>Roman Republic Φ declining</td><td>Rapid institutional replacement</td><td>Transition speed not captured</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-cap">Table 9.1 — Selected Mule events: historical cases where individuals dominated Φ predictions</p>
+
+      <div class="callout callout-red">
+        <div class="callout-title">The Taleb Connection</div>
+        <p>Nassim Nicholas Taleb's Black Swan framework (2007) identifies a category of events — high-impact, low-probability, retrospectively rationalised — that statistical models systematically fail to predict. The Mule Problem is the political manifestation of the Black Swan. Seldon Φ and Taleb are not in conflict — they are complementary. Φ is a structural model for the 81% of outcomes driven by aggregate dynamics. Taleb's framework is a reminder that the remaining 19% — the most extreme outcomes — is driven by precisely the events that structural models cannot predict. The appropriate response: maintain explicit humility about the uncertainty band, and build civilisational resilience broad enough to survive Black Swans.</p>
+      </div>
+    </section>
+
+    <section class="section reveal" id="ch10">
+      <h2 class="chapter-title">Chapter 10: The Living Library as the Foundation</h2>
+      <p>Asimov's Second Foundation was a hidden institution at the opposite end of the Galaxy from the First Foundation, whose purpose was to preserve the Seldon Plan against disruption — to hold the psychohistorical framework itself, to monitor its predictions, and to make corrections when the plan deviated. It was a knowledge-preservation institution whose most important attribute was not its content but its continued existence: the Living Library.</p>
+      <p>The CivilisationOS architecture — the 64-RAG corpus, the Seldon Φ analytical engine, the 86-nation intelligence briefing library, the SRIS taxonomy — is the operational equivalent of Asimov's Second Foundation.</p>
+
+      <div class="callout callout-purple">
+        <div class="callout-title">The Second Foundation Principle</div>
+        <p>Asimov's insight: the greatest threat to civilisational continuity is not military defeat, resource exhaustion, or institutional collapse — it is the loss of the knowledge to understand what is happening and why. The dark age that the Seldon Plan was designed to reduce from 30,000 years to 1,000 years was a dark age of lost analytical capability — civilisations that could no longer understand their own structural dynamics well enough to make corrective interventions.</p>
+        <p style="margin-top:0.6rem;margin-bottom:0">This is the existential function of the Living Library: to ensure that the analytical capability to diagnose civilisational structural failure and propose corrective interventions survives any particular political, institutional, or resource crisis.</p>
+      </div>
+
+      <div class="section-title">The 108 Stupa Node Architecture</div>
+      <p>The 108 Stupa Nodes represent the minimum number of geographically and politically distributed nodes required to guarantee that the Living Library survives any single-point disruption — nuclear strikes on major population centres, internet infrastructure collapse, authoritarian state seizure, natural disasters, electromagnetic pulse events. Asimov's First Foundation was placed on Terminus, at the edge of the Galaxy, to survive the collapse of the Galactic core. The 108 Nodes are placed according to the same logic.</p>
+
+      <div class="section-title">The Seldon Plan for 2026–2038: Three Scenarios</div>
+      <div class="scenario-grid reveal">
+        <div class="scenario-card stab">
+          <div class="scenario-prob">35%</div>
+          <div class="scenario-name">Stabilisation</div>
+          <div class="scenario-desc">S1–S4 reach partial compliance globally. Biology revolution K-uplift materialises. Living Library provides analytical framework. Φ(2038): <strong>0.38–0.45</strong></div>
+        </div>
+        <div class="scenario-card managed">
+          <div class="scenario-prob">45%</div>
+          <div class="scenario-name">Managed Decline</div>
+          <div class="scenario-desc">S5 remains in FAIL. Biosecurity governance inadequate. Foundation preserves capability; positions for correction window ~2040. Φ(2038): <strong>0.29–0.35</strong></div>
+        </div>
+        <div class="scenario-card collapse">
+          <div class="scenario-prob">20%</div>
+          <div class="scenario-name">Accelerated Collapse</div>
+          <div class="scenario-desc">Biosecurity incident + institutional crisis + resource shock. Φ falls below 0.25 no-return boundary. Foundation's survival becomes primary civilisational imperative. Φ(2038): <strong>&lt;0.25</strong></div>
+        </div>
+      </div>
+      <p class="table-cap">Table 10.1 — Three scenarios for Φ(World, 2038). Probabilities sum to 100%.</p>
+
+      <div class="callout">
+        <div class="callout-title">Blue Lotus Conclusion: The Psychohistorical Mandate</div>
+        <p>This working paper concludes with the same assessment that Hari Seldon delivered at his trial before the Commission of Public Safety: the structural indicators are clear, the trajectory is identifiable, and the intervention is possible — but only if the analytical capability to understand the trajectory is preserved.</p>
+        <p style="margin-top:0.6rem;color:var(--gold);margin-bottom:0">The Living Library is not a luxury. It is the precondition for civilisational agency. Psychohistory is not fiction. It is an unfinished science. The task is to finish it.</p>
+      </div>
+    </section>
+
+    <!-- APPENDICES -->
+    <section class="section reveal" id="appendices">
+      <div class="part-header">
+        <div class="part-label">Appendices</div>
+        <div class="part-title">Data Registers & Formal Specifications</div>
+      </div>
+
+      <h2 class="chapter-title" style="font-size:1.1rem">Appendix A: 47-Event Collapse Database (Selected)</h2>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead><tr><th>Event</th><th>Date</th><th>Pre-Collapse Φ</th><th>Primary Failure Variable</th><th>Outcome</th></tr></thead>
+          <tbody>
+            <tr><td>Western Roman Empire</td><td>400–476 CE</td><td>~0.28</td><td>I (institutional)</td><td>Fragmentation</td></tr>
+            <tr><td>Western Han Dynasty</td><td>9 CE</td><td>~0.31</td><td>E (elite overproduction)</td><td>Civil war → Xin interregnum</td></tr>
+            <tr><td>Tang Dynasty</td><td>875–907 CE</td><td>~0.27</td><td>S (social cohesion)</td><td>Fragmentation</td></tr>
+            <tr><td>Abbasid Caliphate</td><td>1240–1258 CE</td><td>~0.29</td><td>R (Mongol shock)</td><td>Mongol conquest</td></tr>
+            <tr><td>Weimar Republic</td><td>1929–1933 CE</td><td>~0.22</td><td>E + I (elite conflict)</td><td>National Socialist takeover</td></tr>
+            <tr><td>French Fourth Republic</td><td>1946–1958 CE</td><td>~0.38</td><td>I (governmental instability)</td><td>Constitutional replacement; <strong style="color:var(--green)">RECOVERY</strong></td></tr>
+            <tr><td>Soviet Union</td><td>1985–1991 CE</td><td>~0.30</td><td>I + E</td><td>Dissolution → independent states</td></tr>
+            <tr><td>Yugoslavia</td><td>1989–2001 CE</td><td>~0.24</td><td>S + I</td><td>Civil wars; fragmentation</td></tr>
+            <tr><td>Somalia</td><td>1988–1991 CE</td><td>~0.18</td><td>All variables simultaneously</td><td>Failed state</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-cap">Source: CivilisationOS 47-event database. Pre-collapse Φ = score at 20-year prior point. Selected entries only.</p>
+
+      <h2 class="chapter-title" style="font-size:1.1rem;margin-top:2.5rem">Appendix B: Leontief I-O Formal Specification</h2>
+      <p style="font-size:0.9rem">Let n = number of sectors. Define: x_i = total output of sector i; d_i = final demand for sector i; z_ij = flow from i to j; a_ij = z_ij / x_j = technical coefficient.</p>
+      <div class="equation">x_i = Σ_j(a_ij · x_j) + d_i  [balance equation for all i]</div>
+      <div class="equation">Matrix form:  x = Ax + d  →  (I − A)x = d  →  x = (I − A)⁻¹ · d</div>
+      <p style="font-size:0.88rem;color:rgba(245,240,232,0.65)">The Leontief inverse L = (I − A)⁻¹: element L_ij = total output of sector i required, directly and indirectly, to deliver one unit of final demand for sector j. Column sums of L = total backward linkage. Row sums = total forward linkage. High column-sum sectors = civilisational chokepoints.</p>
+
+      <h2 class="chapter-title" style="font-size:1.1rem;margin-top:2.5rem">Appendix C: Turchin Secular Cycle — Predicted vs. Observed</h2>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead><tr><th>Country/Region</th><th>Predicted Instability Window</th><th>Actual Instability</th><th>Match?</th></tr></thead>
+          <tbody>
+            <tr><td>Roman Empire</td><td>170–260 CE (Crisis of the Third Century)</td><td>235–284 CE severe instability</td><td><strong style="color:var(--green)">YES</strong></td></tr>
+            <tr><td>China (Ming Dynasty)</td><td>1580–1640 CE</td><td>1620–1644 CE collapse</td><td><strong style="color:var(--green)">YES</strong></td></tr>
+            <tr><td>France</td><td>1780–1800 CE</td><td>1789–1799 Revolution</td><td><strong style="color:var(--green)">YES</strong></td></tr>
+            <tr><td>United States</td><td>2020–2030 CE</td><td>2016–2024 political instability (ongoing)</td><td><strong style="color:var(--green)">YES</strong></td></tr>
+            <tr><td>Russia (Soviet)</td><td>1980–2000 CE</td><td>1991 Soviet collapse</td><td><strong style="color:var(--green)">YES</strong></td></tr>
+            <tr><td>China (CPC)</td><td>2020–2035 CE</td><td>Ongoing; elite tensions visible</td><td><strong style="color:var(--gold)">UNRESOLVED</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-cap">Source: Turchin (2009, 2023); CivilisationOS secular cycle module.</p>
+
+      <h2 class="chapter-title" style="font-size:1.1rem;margin-top:2.5rem">Appendix D: The Mule Problem — Formal Treatment</h2>
+      <p style="font-size:0.88rem;color:rgba(245,240,232,0.75)">Let X_t be the structural Φ variable vector at time t. Standard psychohistorical model:</p>
+      <div class="equation">X_{t+τ} = f(X_t) + ε_t  where  ε_t ~ N(0, σ²)</div>
+      <p style="font-size:0.88rem;color:rgba(245,240,232,0.75)">The Mule Problem: an individual with capability κ &gt;&gt; σ produces shock δ_M dominating structural dynamics:</p>
+      <div class="equation">X_{t+τ} = f(X_t) + ε_t + δ_M(κ, context)</div>
+      <p style="font-size:0.88rem;color:rgba(245,240,232,0.75);margin-bottom:0.8rem">Properties of the Mule shock δ_M:</p>
+      <ul class="bullets">
+        <li>Magnitude: |δ_M| ≈ 0.05–0.15 Φ units (large relative to structural noise σ ≈ 0.03)</li>
+        <li>Direction: either positive (reform) or negative (acceleration) — cannot be predicted from X_t alone</li>
+        <li>Probability: P(Mule event per 10-year window) ≈ 3–8% for concentrated power; ≈ 0.5–1% for distributed systems</li>
+        <li>Duration: Mule effects persist for δ_M / λ years (λ ≈ 0.08 = mean reversion coefficient)</li>
+      </ul>
+      <p style="font-size:0.88rem;color:rgba(245,240,232,0.65)">Implication: the best defence against Mule events is institutional distribution of power. This is the formal argument for Seldon Φ I variable having the highest weight (0.32).</p>
+    </section>
+
+    <!-- REFERENCES -->
+    <section class="section reveal" id="references">
+      <h2 class="chapter-title">References</h2>
+      <ol style="padding-left:1.5rem;font-size:0.82rem;color:rgba(245,240,232,0.65);line-height:1.8">
+        <li style="margin-bottom:0.4rem">Acemoglu, D. &amp; Robinson, J.A. (2012). <em>Why Nations Fail.</em> Crown Publishers.</li>
+        <li style="margin-bottom:0.4rem">Asimov, I. (1951–1953). <em>Foundation Trilogy.</em> Gnome Press.</li>
+        <li style="margin-bottom:0.4rem">Boltzmann, L. (1877). Über die Beziehung zwischen dem zweiten Hauptsatze der mechanischen Wärmetheorie und der Wahrscheinlichkeitsrechnung. <em>Wiener Berichte</em>, 76, 373–435.</li>
+        <li style="margin-bottom:0.4rem">Diamond, J. (2005). <em>Collapse: How Societies Choose to Fail or Succeed.</em> Viking Press.</li>
+        <li style="margin-bottom:0.4rem">Ibn Khaldun (1377/2015). <em>The Muqaddimah</em> (F. Rosenthal, trans.). Princeton University Press.</li>
+        <li style="margin-bottom:0.4rem">Leontief, W. (1941). <em>The Structure of American Economy, 1919–1939.</em> Oxford University Press.</li>
+        <li style="margin-bottom:0.4rem">Leontief, W. (1986). <em>Input-Output Economics</em> (2nd ed.). Oxford University Press.</li>
+        <li style="margin-bottom:0.4rem">Miller, R.E. &amp; Blair, P.D. (2009). <em>Input-Output Analysis: Foundations and Extensions</em> (2nd ed.). Cambridge University Press.</li>
+        <li style="margin-bottom:0.4rem">North, D.C. (1990). <em>Institutions, Institutional Change and Economic Performance.</em> Cambridge University Press.</li>
+        <li style="margin-bottom:0.4rem">Quigley, C. (1961). <em>The Evolution of Civilizations.</em> Macmillan.</li>
+        <li style="margin-bottom:0.4rem">Spengler, O. (1918). <em>The Decline of the West.</em> Knopf.</li>
+        <li style="margin-bottom:0.4rem">Tainter, J. (1988). <em>The Collapse of Complex Societies.</em> Cambridge University Press.</li>
+        <li style="margin-bottom:0.4rem">Taleb, N.N. (2007). <em>The Black Swan.</em> Random House.</li>
+        <li style="margin-bottom:0.4rem">Toynbee, A.J. (1934–1961). <em>A Study of History</em> (12 vols.). Oxford University Press.</li>
+        <li style="margin-bottom:0.4rem">Turchin, P. (2003). <em>Complex Population Dynamics.</em> Princeton University Press.</li>
+        <li style="margin-bottom:0.4rem">Turchin, P. (2010). Political instability may be a contributor in the coming decade. <em>Nature</em>, 463, 608.</li>
+        <li style="margin-bottom:0.4rem">Turchin, P. (2016). <em>Ages of Discord.</em> Beresta Books.</li>
+        <li style="margin-bottom:0.4rem">Turchin, P. (2023). <em>End Times: Elites, Counter-Elites and the Path of Political Disintegration.</em> Penguin Press.</li>
+        <li style="margin-bottom:0.4rem">Turchin, P. &amp; Nefedov, S.A. (2009). <em>Secular Cycles.</em> Princeton University Press.</li>
+        <li style="margin-bottom:0.4rem">World Bank (2024). <em>Worldwide Governance Indicators 2024.</em> World Bank Group.</li>
+        <li style="margin-bottom:0.4rem">Zeihan, P. (2022). <em>The End of the World Is Just the Beginning.</em> Harper Business.</li>
+      </ol>
+    </section>
+
+  </main>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-logo">─── BLUE LOTUS INTELLIGENCE ───</div>
+  <p style="margin-bottom:0.5rem">bluelotus1618.substack.com</p>
+  <hr class="footer-divider">
+  <p>Working Paper WP-004 · Psychohistory Applied · 2026</p>
+  <p style="margin-top:0.3rem">From Asimov's Fiction to Civilisational Prediction · CivilisationOS Intelligence Architecture</p>
+  <p style="margin-top:0.3rem;font-size:0.72rem;opacity:0.6">Foundation Thesis Pipeline (2026–2028) · WP-001: SRIS · WP-002: Seldon Φ · WP-003: Biology Revolution · WP-004: Psychohistory Applied</p>
+  <p style="margin-top:0.8rem;font-size:0.7rem;opacity:0.45">© 2026 Blue Lotus Intelligence. All rights reserved.</p>
+</footer>
+
+<script>
+// ── SIDEBAR TOC: IntersectionObserver ──
+const links = document.querySelectorAll('.toc-list li a');
+const sectionsAll = document.querySelectorAll('section[id], div.part-header[id]');
+const tocObs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      links.forEach(a => a.classList.remove('active'));
+      const a = document.querySelector(`.toc-list li a[href="#${e.target.id}"]`);
+      if (a) { a.classList.add('active'); a.scrollIntoView({block:'nearest'}); }
+    }
+  });
+}, {rootMargin:'-20% 0px -70% 0px'});
+sectionsAll.forEach(s => tocObs.observe(s));
+
+// ── REVEAL ON SCROLL ──
+const revObs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, {threshold:0.1});
+document.querySelectorAll('.reveal').forEach(el => revObs.observe(el));
+
+// ── AUC GAUGE ANIMATION ──
+const aucSection = document.getElementById('auc-gauge-section');
+if (aucSection) {
+  const gaugeObs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        // Arc: AUC 0.81 = 81% of 251 arc length
+        const arc = document.getElementById('auc-arc');
+        if (arc) arc.style.strokeDashoffset = 251 * (1 - 0.81);
+        // Needle: 0.81 maps to rotation from -90° (left) to +90° (right)
+        // At AUC=0.5, needle = -90; at AUC=1.0, needle = +90
+        // AUC=0.81 → angle = -90 + (0.81-0.5)*180 = -90 + 55.8 = -34.2° → rotate(−34.2+90, 100, 100) = rotate(55.8, 100, 100)
+        const needle = document.getElementById('auc-needle');
+        if (needle) needle.setAttribute('transform', 'rotate(-34.2, 100, 100)');
+        gaugeObs.unobserve(e.target);
+      }
+    });
+  }, {threshold: 0.4});
+  gaugeObs.observe(aucSection);
+}
+
+// ── SMOOTH SCROLL ──
+document.querySelectorAll('.toc-list li a').forEach(a => {
+  a.addEventListener('click', e => {
+    e.preventDefault();
+    const t = document.querySelector(a.getAttribute('href'));
+    if (t) t.scrollIntoView({behavior:'smooth', block:'start'});
+  });
+});
+
+// ── SECULAR WAVE INTERACTIVE (hover effect) ──
+const cycleEl = document.getElementById('cycle-diagram');
+if (cycleEl) {
+  const cycObs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        // The SVG animate is self-running; just ensure visibility
+        cycObs.unobserve(e.target);
+      }
+    });
+  }, {threshold:0.3});
+  cycObs.observe(cycleEl);
+}
+</script>
+</body>
+</html>
